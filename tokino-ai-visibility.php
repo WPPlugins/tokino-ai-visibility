@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: Tokino AI Visibility
+ * Plugin Name: Tokino AI Visibility: Local Business Schema & llms.txt
  * Plugin URI: https://tokino.ai/developers/visibility
  * Description: Publish your local business details as LocalBusiness schema and llms.txt, then check whether AI recommends you with a free Tokino scan.
- * Version: 1.0.0
+ * Version: 1.0.2
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: Tokino
@@ -115,6 +115,11 @@ final class Tokino_AI_Visibility {
 			return;
 		}
 		$s = self::settings();
+		$scan_url = add_query_arg( array_map( 'rawurlencode', array_filter( array(
+			'name' => $s['name'],
+			'city' => $s['city'],
+			'domain' => wp_parse_url( home_url( '/' ), PHP_URL_HOST ),
+		), 'strlen' ) ), self::SCAN_URL );
 		?>
 		<div class="wrap" style="max-width:900px">
 			<h1><?php esc_html_e( 'Make your business easier for AI to read', 'tokino-ai-visibility' ); ?></h1>
@@ -160,7 +165,7 @@ final class Tokino_AI_Visibility {
 			<div style="background:#fff;border-left:4px solid #3858e9;padding:8px 20px 20px;margin-top:24px">
 				<h2><?php esc_html_e( 'Does AI recommend your business?', 'tokino-ai-visibility' ); ?></h2>
 				<p><?php esc_html_e( 'Clear facts help AI understand your business. Find out whether ChatGPT and other AI assistants name you when customers ask who to call, and see who they recommend instead.', 'tokino-ai-visibility' ); ?></p>
-				<a class="button button-primary" href="<?php echo esc_url( self::SCAN_URL ); ?>"><?php esc_html_e( 'Run my free scan', 'tokino-ai-visibility' ); ?></a>
+				<a class="button button-primary" href="<?php echo esc_url( $scan_url ); ?>"><?php esc_html_e( 'Run my free scan', 'tokino-ai-visibility' ); ?></a>
 				<p class="description" style="margin-top:10px"><?php esc_html_e( 'Opens Tokino. No account or card needed for the scan.', 'tokino-ai-visibility' ); ?></p>
 			</div>
 		</div>
